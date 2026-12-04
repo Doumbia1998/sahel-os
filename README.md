@@ -79,13 +79,22 @@ Debian sous la main.
 4. Ouvrez le « run » terminé : en bas de la page, dans **Artifacts**, téléchargez
    `sahel-os-iso` (un fichier .zip qui contient l'ISO).
 
-L'ISO reste disponible 5 jours. Si la construction échoue, téléchargez
-`journal-de-construction` : la fin du fichier `build.log` explique l'erreur.
+Chaque ISO réussie est aussi **publiée automatiquement et pour toujours** dans
+l'onglet **Releases** du dépôt (nom `v1.0-essai-N`). Comme GitHub refuse les fichiers
+de plus de 2 Go, l'ISO y est découpée en morceaux (`.part00`, `.part01`…) : la page
+de chaque Release explique comment les recoller sous Windows ou Linux et vérifier
+le résultat.
+
+Dans **Artifacts**, l'ISO entière reste aussi téléchargeable pendant 5 jours. Pour
+publier dans une Release l'ISO d'un ancien run (avant expiration), utilisez le
+workflow **Publier une ISO existante** et donnez le numéro du run.
+
+Si la construction échoue, téléchargez `journal-de-construction` : la fin du fichier
+`build.log` explique l'erreur.
 
 > Bon à savoir : pour un dépôt **privé**, GitHub offre un quota limité de minutes et
-> de stockage gratuits. Une ISO pèse environ 2 à 3 Go et peut dépasser ce quota de stockage.
-> Si l'envoi de l'ISO échoue pour cette raison, utilisez la méthode 2 ou rendez le dépôt
-> public (ce qui est de toute façon conseillé, voir « Licence » plus bas).
+> de stockage gratuits pour les Actions (les Releases ne comptent pas dans ce quota).
+> Si l'envoi de l'artifact échoue pour cette raison, la Release reste la bonne source.
 
 ### Méthode 2 : construire sur votre propre ordinateur
 

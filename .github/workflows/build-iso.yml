@@ -8,6 +8,9 @@ on:
   push:
     tags: ["v*"]
 
+permissions:
+  contents: write   # nécessaire pour créer les Releases
+
 jobs:
   iso:
     runs-on: ubuntu-24.04
@@ -51,6 +54,14 @@ jobs:
             sahel-os-*.iso.sha256
           compression-level: 0
           retention-days: 5
+
+      - name: Publier l'ISO dans une Release permanente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo rm -rf chroot binary cache   # libère de la place pour le découpage
+          ISO="$(find . -maxdepth 1 -name 'sahel-os-*.iso' | head -n1)"
+          scripts/publier-release.sh "${ISO}" "v1.0-essai-${{ github.run_number }}"
 
       - name: Envoyer le journal (même en cas d'échec)
         if: always()

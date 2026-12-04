@@ -1,0 +1,41 @@
+# Publie dans une Release permanente l'ISO d'une fabrication déjà terminée
+# (utile tant que son « artifact » n'a pas expiré, soit 5 jours).
+# Lancement : Actions > « Publier une ISO existante » > Run workflow,
+# puis indiquez le numéro du run (le grand nombre dans l'adresse de la page du run).
+name: Publier une ISO existante
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Numéro du run qui a fabriqué l'ISO"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publier:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Récupérer l'ISO de ce run
+        uses: actions/download-artifact@v5
+        with:
+          name: sahel-os-iso
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: iso
+
+      - name: Publier dans une Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          NUMERO="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .run_number)"
+          GITHUB_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" --jq .head_sha)"
+          export GITHUB_SHA
+          ISO="$(find iso -name 'sahel-os-*.iso' | head -n1)"
+          scripts/publier-release.sh "${ISO}" "v1.0-essai-${NUMERO}"
