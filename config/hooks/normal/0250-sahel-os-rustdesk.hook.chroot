@@ -1,31 +1,40 @@
 #!/bin/sh
 # Installe RustDesk (assistance / bureau à distance), qui n'est pas dans Debian.
-# On prend la dernière version officielle publiée sur GitHub et on vérifie
-# son empreinte SHA-256 avant de l'installer.
+#
+# La version à installer est lue dans /usr/share/sahel-os/rustdesk-release.env
+# (écrit par la construction automatique GitHub, avec l'empreinte SHA-256).
+# Sans ce fichier (construction sur votre PC), on prend la dernière version
+# publiée sur GitHub, sans pouvoir vérifier l'empreinte.
 set -e
 
-API="https://api.github.com/repos/rustdesk/rustdesk/releases/latest"
+INFO=/usr/share/sahel-os/rustdesk-release.env
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT
 
-curl -fsSL "${API}" -o "${TMP}/release.json"
-VERSION="$(jq -r '.tag_name' "${TMP}/release.json")"
-URL="$(jq -r '[.assets[] | select(.name | test("x86_64\\.deb$"))][0].browser_download_url' "${TMP}/release.json")"
-SHA="$(jq -r '[.assets[] | select(.name | test("x86_64\\.deb$"))][0].digest // ""' "${TMP}/release.json" | sed 's/^sha256://')"
-
-if [ -z "${URL}" ] || [ "${URL}" = "null" ]; then
-	echo "RustDesk : paquet .deb introuvable dans la version ${VERSION}" >&2
-	exit 1
+RUSTDESK_VERSION=""
+RUSTDESK_URL=""
+RUSTDESK_SHA256=""
+if [ -f "${INFO}" ]; then
+	# shellcheck disable=SC1090
+	. "${INFO}"
 fi
 
-echo "RustDesk ${VERSION} : ${URL}"
-curl -fsSL "${URL}" -o "${TMP}/rustdesk.deb"
+if [ -z "${RUSTDESK_URL}" ]; then
+	# Pas d'API GitHub ici (limitée sans compte) : on suit le lien « latest ».
+	TAG_URL="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/rustdesk/rustdesk/releases/latest)"
+	RUSTDESK_VERSION="${TAG_URL##*/}"
+	RUSTDESK_URL="https://github.com/rustdesk/rustdesk/releases/download/${RUSTDESK_VERSION}/rustdesk-${RUSTDESK_VERSION}-x86_64.deb"
+fi
 
-if [ -n "${SHA}" ]; then
-	echo "${SHA}  ${TMP}/rustdesk.deb" | sha256sum -c -
+echo "RustDesk ${RUSTDESK_VERSION} : ${RUSTDESK_URL}"
+curl -fsSL "${RUSTDESK_URL}" -o "${TMP}/rustdesk.deb"
+
+if [ -n "${RUSTDESK_SHA256}" ]; then
+	echo "${RUSTDESK_SHA256}  ${TMP}/rustdesk.deb" | sha256sum -c -
 else
-	echo "ATTENTION : GitHub n'a pas fourni d'empreinte, vérification impossible." >&2
+	echo "ATTENTION : pas d'empreinte SHA-256 connue, fichier non vérifié." >&2
 fi
 
 apt-get install -y "${TMP}/rustdesk.deb"
-echo "${VERSION}" > /usr/share/sahel-os/rustdesk-version
+echo "${RUSTDESK_VERSION}" > /usr/share/sahel-os/rustdesk-version
+rm -f "${INFO}"

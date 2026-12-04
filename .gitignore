@@ -19,3 +19,4 @@ config/common
 config/source
 config/package-lists/live.list.chroot
 config/package-lists/firmware.list.chroot
+config/includes.chroot/usr/share/sahel-os/rustdesk-release.env

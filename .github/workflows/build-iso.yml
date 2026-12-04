@@ -21,6 +21,21 @@ jobs:
           sudo docker image prune --all --force
           df -h /
 
+      - name: Trouver la dernière version de RustDesk (avec son empreinte)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/rustdesk/rustdesk/releases/latest > /tmp/rustdesk.json
+          ASSET='[.assets[] | select(.name | test("x86_64\\.deb$"))][0]'
+          VERSION="$(jq -r '.tag_name' /tmp/rustdesk.json)"
+          URL="$(jq -r "${ASSET}.browser_download_url" /tmp/rustdesk.json)"
+          SHA="$(jq -r "${ASSET}.digest // \"\"" /tmp/rustdesk.json | sed 's/^sha256://')"
+          test -n "${URL}" && test "${URL}" != null
+          mkdir -p config/includes.chroot/usr/share/sahel-os
+          printf 'RUSTDESK_VERSION=%s\nRUSTDESK_URL=%s\nRUSTDESK_SHA256=%s\n' "${VERSION}" "${URL}" "${SHA}" \
+            > config/includes.chroot/usr/share/sahel-os/rustdesk-release.env
+          cat config/includes.chroot/usr/share/sahel-os/rustdesk-release.env
+
       - name: Construire l'ISO dans un conteneur Debian 13
         run: |
           sudo docker run --rm --privileged \
