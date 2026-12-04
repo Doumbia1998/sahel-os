@@ -4,8 +4,9 @@ set -e
 
 # On « détourne » le fichier de Debian (dpkg-divert) pour que les mises à jour
 # de Debian ne remettent pas l'ancien nom.
-if [ ! -e /usr/lib/os-release.debian ]; then
-	dpkg-divert --quiet --local --rename --add \
+if ! dpkg-divert --list /usr/lib/os-release | grep -q os-release; then
+	cp /usr/lib/os-release /usr/lib/os-release.debian
+	dpkg-divert --quiet --local --no-rename --add \
 		--divert /usr/lib/os-release.debian /usr/lib/os-release
 fi
 

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Lance l'installateur Calamares de Sahel OS (session live uniquement).
+
+# Si Debian fournit son lanceur « install-debian », on l'utilise.
+for lanceur in /usr/bin/install-debian /usr/sbin/install-debian; do
+	if [ -x "${lanceur}" ]; then
+		exec "${lanceur}" "$@"
+	fi
+done
+
+# Sinon : Calamares doit tourner en administrateur. Sous Wayland, on lui
+# permet d'afficher sa fenêtre via XWayland.
+command -v xhost >/dev/null 2>&1 && xhost +si:localuser:root >/dev/null
+pkexec env DISPLAY="${DISPLAY}" XAUTHORITY="${XAUTHORITY}" QT_QPA_PLATFORM=xcb \
+	/usr/bin/calamares "$@"
+code=$?
+command -v xhost >/dev/null 2>&1 && xhost -si:localuser:root >/dev/null
+exit ${code}

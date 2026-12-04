@@ -17,3 +17,6 @@ if [ -f /usr/share/applications/install-debian.desktop ]; then
 		echo 'NoDisplay=true' >> /usr/share/applications/install-debian.desktop
 	fi
 fi
+
+# Pour information dans le journal : lanceurs fournis par Debian
+ls -l /usr/bin/install-debian /usr/sbin/install-debian /usr/share/applications/*calamares* /usr/share/applications/install-debian.desktop 2>/dev/null || true

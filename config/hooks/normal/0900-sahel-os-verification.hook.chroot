@@ -8,7 +8,8 @@ verifier /usr/share/plymouth/themes/sahel-os/sahel-os.plymouth
 verifier /usr/share/plasma/look-and-feel/org.sahelos.desktop/metadata.json
 verifier /usr/share/wallpapers/SahelOS/contents/images/1920x1080.png
 verifier /etc/calamares/branding/sahel-os/branding.desc
-verifier /usr/bin/install-debian
+verifier /usr/bin/calamares
+verifier /usr/bin/sahel-os-installer
 grep -q 'NAME="Sahel OS"' /usr/lib/os-release || { echo "os-release non modifié" >&2; erreur=1; }
 grep -q '^branding: sahel-os' /etc/calamares/settings.conf || { echo "Calamares non personnalisé" >&2; erreur=1; }
 [ "$(plymouth-set-default-theme)" = "sahel-os" ] || { echo "Thème Plymouth non activé" >&2; erreur=1; }
