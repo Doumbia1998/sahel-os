@@ -1,0 +1,19 @@
+#!/bin/sh
+# Personnalise l'installateur Calamares (fourni par calamares-settings-debian).
+set -e
+
+SETTINGS=/etc/calamares/settings.conf
+if [ -f "${SETTINGS}" ]; then
+	sed -i 's/^branding:.*/branding: sahel-os/' "${SETTINGS}"
+else
+	echo "ATTENTION : ${SETTINGS} introuvable, l'installateur garde l'identité Debian." >&2
+fi
+
+# Cache l'ancien raccourci « Install Debian » : le nôtre le remplace.
+if [ -f /usr/share/applications/install-debian.desktop ]; then
+	if grep -q '^NoDisplay=' /usr/share/applications/install-debian.desktop; then
+		sed -i 's/^NoDisplay=.*/NoDisplay=true/' /usr/share/applications/install-debian.desktop
+	else
+		echo 'NoDisplay=true' >> /usr/share/applications/install-debian.desktop
+	fi
+fi

@@ -1,0 +1,33 @@
+#!/bin/sh
+# Donne à Debian l'identité « Sahel OS » (nom du système, version, logo).
+set -e
+
+# On « détourne » le fichier de Debian (dpkg-divert) pour que les mises à jour
+# de Debian ne remettent pas l'ancien nom.
+if [ ! -e /usr/lib/os-release.debian ]; then
+	dpkg-divert --quiet --local --rename --add \
+		--divert /usr/lib/os-release.debian /usr/lib/os-release
+fi
+
+cat > /usr/lib/os-release <<'OSR'
+PRETTY_NAME="Sahel OS 1.0"
+NAME="Sahel OS"
+VERSION_ID="1.0"
+VERSION="1.0 (basé sur Debian 13 trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_CODENAME=trixie
+ID=sahelos
+ID_LIKE=debian
+LOGO=sahel-os
+HOME_URL="https://github.com/Doumbia1998/sahel-os"
+SUPPORT_URL="https://github.com/Doumbia1998/sahel-os/issues"
+BUG_REPORT_URL="https://github.com/Doumbia1998/sahel-os/issues"
+OSR
+ln -sf ../usr/lib/os-release /etc/os-release
+
+printf 'Sahel OS 1.0 \\n \\l\n\n' > /etc/issue
+printf 'Sahel OS 1.0\n' > /etc/issue.net
+echo "sahel-os" > /etc/hostname
+
+# Icônes
+gtk-update-icon-cache -q -f /usr/share/icons/hicolor 2>/dev/null || true

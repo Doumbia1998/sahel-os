@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "Projet Sahel OS" } ],
+        "Id": "SahelOS",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Sahel OS"
+    }
+}

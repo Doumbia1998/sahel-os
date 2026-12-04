@@ -1,0 +1,21 @@
+#!/bin/sh
+# live-config : uniquement dans la session live (clé USB / DVD).
+# Place le raccourci « Installer Sahel OS » sur le bureau de l'utilisateur live.
+
+USER_NAME="${LIVE_USERNAME:-sahel}"
+HOME_DIR="/home/${USER_NAME}"
+[ -d "${HOME_DIR}" ] || exit 0
+
+# Langue choisie au démarrage (pour nommer le dossier « Bureau » ou « Desktop »)
+LANG_VAL="$(sed -n 's/^LANG="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' /etc/default/locale 2>/dev/null)"
+
+en_utilisateur () {
+	runuser -u "${USER_NAME}" -- env HOME="${HOME_DIR}" LANG="${LANG_VAL:-C.UTF-8}" "$@"
+}
+
+en_utilisateur xdg-user-dirs-update || true
+DESKTOP_DIR="$(en_utilisateur xdg-user-dir DESKTOP 2>/dev/null || echo "${HOME_DIR}/Desktop")"
+
+en_utilisateur mkdir -p "${DESKTOP_DIR}"
+install -o "${USER_NAME}" -g "${USER_NAME}" -m 0755 \
+	/usr/share/applications/sahel-os-installer.desktop "${DESKTOP_DIR}/sahel-os-installer.desktop"

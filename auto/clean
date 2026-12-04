@@ -1,0 +1,6 @@
+#!/bin/sh
+# Remet le dossier à zéro (supprime le système construit et le cache)
+set -e
+lb clean noauto "${@}"
+rm -f config/binary config/bootstrap config/chroot config/common config/source
+rm -f build.log

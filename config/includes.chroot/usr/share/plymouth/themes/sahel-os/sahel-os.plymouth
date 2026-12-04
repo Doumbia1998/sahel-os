@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Sahel OS
+Description=Écran de démarrage de Sahel OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/sahel-os
+ScriptFile=/usr/share/plymouth/themes/sahel-os/sahel-os.script

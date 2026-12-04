@@ -1,0 +1,31 @@
+#!/bin/sh
+# Configuration de live-build pour Sahel OS.
+# Ce script est lancé automatiquement par « lb config ».
+set -e
+
+lb config noauto \
+	--mode debian \
+	--distribution trixie \
+	--architecture amd64 \
+	--archive-areas "main contrib non-free-firmware" \
+	--mirror-bootstrap "http://deb.debian.org/debian/" \
+	--mirror-chroot "http://deb.debian.org/debian/" \
+	--mirror-binary "http://deb.debian.org/debian/" \
+	--mirror-chroot-security "http://security.debian.org/debian-security/" \
+	--mirror-binary-security "http://security.debian.org/debian-security/" \
+	--security true \
+	--updates true \
+	--apt-recommends true \
+	--linux-flavours amd64 \
+	--firmware-binary true \
+	--firmware-chroot true \
+	--debian-installer none \
+	--binary-images iso-hybrid \
+	--bootloaders "grub-efi,syslinux" \
+	--iso-application "Sahel OS" \
+	--iso-publisher "Projet Sahel OS" \
+	--iso-volume "SAHEL_OS" \
+	--image-name "sahel-os" \
+	--chroot-squashfs-compression-type xz \
+	--bootappend-live "boot=live components quiet splash hostname=sahel-os username=sahel user-fullname=Sahel locales=fr_FR.UTF-8 keyboard-layouts=fr timezone=Europe/Paris" \
+	"${@}"

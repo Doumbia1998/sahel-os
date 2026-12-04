@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "Projet Sahel OS" } ],
+        "Category": "",
+        "Description": "Le bureau de Sahel OS : barre des tâches en bas, menu Démarrer à gauche",
+        "Id": "org.sahelos.desktop",
+        "License": "GPL-2.0+",
+        "Name": "Sahel OS",
+        "Version": "1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}

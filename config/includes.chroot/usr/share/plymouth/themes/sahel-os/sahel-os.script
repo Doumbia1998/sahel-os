@@ -1,0 +1,52 @@
+# Écran de démarrage de Sahel OS : ciel du soir dégradé, logo qui « respire »,
+# et une boîte de saisie si le disque est chiffré.
+
+Window.SetBackgroundTopColor(0.06, 0.09, 0.16);
+Window.SetBackgroundBottomColor(0.49, 0.18, 0.07);
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.x = Window.GetX() + Window.GetWidth() / 2 - logo.image.GetWidth() / 2;
+logo.y = Window.GetY() + Window.GetHeight() / 2 - logo.image.GetHeight() / 2;
+logo.sprite.SetPosition(logo.x, logo.y, 1);
+
+texte.image = Image.Text("Sahel OS", 1, 1, 1, 1, "Sans 18");
+texte.sprite = Sprite(texte.image);
+texte.sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - texte.image.GetWidth() / 2,
+                         logo.y + logo.image.GetHeight() + 24, 1);
+
+temps = 0;
+fun rafraichir() {
+    temps++;
+    logo.sprite.SetOpacity(0.75 + 0.25 * Math.Sin(temps / 20));
+}
+Plymouth.SetRefreshFunction(rafraichir);
+
+# --- Mot de passe (disque chiffré)
+fun afficher_mot_de_passe(invite, puces) {
+    question.image = Image.Text(invite, 1, 1, 1, 1, "Sans 12");
+    question.sprite = Sprite(question.image);
+    question.sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - question.image.GetWidth() / 2,
+                                logo.y + logo.image.GetHeight() + 70, 2);
+    chaine = "";
+    for (i = 0; i < puces; i++) chaine += "●";
+    points.image = Image.Text(chaine + " ", 1, 1, 1, 1, "Sans 14");
+    points.sprite = Sprite(points.image);
+    points.sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - points.image.GetWidth() / 2,
+                              logo.y + logo.image.GetHeight() + 100, 2);
+}
+Plymouth.SetDisplayPasswordFunction(afficher_mot_de_passe);
+
+fun retour_normal() {
+    question.sprite = NULL;
+    points.sprite = NULL;
+}
+Plymouth.SetDisplayNormalFunction(retour_normal);
+
+# --- Messages (par ex. vérification du disque)
+fun afficher_message(texte_message) {
+    message.image = Image.Text(texte_message, 1, 1, 1, 1, "Sans 10");
+    message.sprite = Sprite(message.image);
+    message.sprite.SetPosition(Window.GetX() + 20, Window.GetY() + Window.GetHeight() - 40, 3);
+}
+Plymouth.SetMessageFunction(afficher_message);

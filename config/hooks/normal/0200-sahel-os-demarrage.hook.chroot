@@ -1,0 +1,5 @@
+#!/bin/sh
+# Active l'écran de démarrage Plymouth de Sahel OS.
+# (live-build régénère ensuite l'initramfs, donc pas besoin de « -R » ici.)
+set -e
+plymouth-set-default-theme sahel-os

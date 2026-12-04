@@ -1,0 +1,21 @@
+# Fichiers produits par live-build (ne pas publier dans Git)
+.build/
+cache/
+chroot/
+binary/
+local/
+build.log
+*.iso
+*.sha256
+*.contents
+*.files
+*.packages
+*.zsync
+chroot.packages.*
+config/binary
+config/bootstrap
+config/chroot
+config/common
+config/source
+config/package-lists/live.list.chroot
+config/package-lists/firmware.list.chroot

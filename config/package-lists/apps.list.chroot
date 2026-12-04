@@ -1,0 +1,19 @@
+# Navigateur web
+firefox-esr
+firefox-esr-l10n-fr
+
+# Bureautique
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-l10n-fr
+libreoffice-help-fr
+
+# Multimédia
+vlc
+elisa
+
+# Polices
+fonts-noto
+fonts-noto-color-emoji
+fonts-liberation2

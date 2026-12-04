@@ -1,0 +1,47 @@
+# Bureau KDE Plasma et écran de connexion
+kde-plasma-desktop
+sddm
+kde-config-sddm
+plasma-nm
+plasma-pa
+plasma-discover
+plasma-discover-backend-flatpak
+flatpak
+breeze-gtk-theme
+kde-config-gtk-style
+powerdevil
+bluedevil
+kscreen
+kinfocenter
+systemsettings
+
+# Applications KDE de base
+dolphin
+konsole
+kate
+ark
+okular
+gwenview
+spectacle
+kcalc
+partitionmanager
+
+# Réseau, son, impression, matériel
+network-manager
+bluez
+pipewire-audio
+cups
+print-manager
+xdg-user-dirs
+
+# Écran de démarrage
+plymouth
+plymouth-themes
+
+# Utilitaires
+sudo
+curl
+wget
+htop
+unzip
+spice-vdagent

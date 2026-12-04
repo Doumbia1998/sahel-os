@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install Sahel OS
+Name[fr]=Installer Sahel OS
+Comment=Install Sahel OS on this computer
+Comment[fr]=Installer Sahel OS sur cet ordinateur
+Icon=sahel-os
+Exec=install-debian
+Terminal=false
+Categories=System;
+Keywords=installer;calamares;installateur;

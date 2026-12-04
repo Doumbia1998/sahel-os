@@ -1,0 +1,39 @@
+# Identité visuelle de l'installateur Calamares pour Sahel OS
+---
+componentName:  sahel-os
+
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:    true
+windowExpanding:    normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "Sahel OS"
+    shortProductName:    "Sahel OS"
+    version:             "1.0"
+    shortVersion:        "1.0"
+    versionedName:       "Sahel OS 1.0"
+    shortVersionedName:  "Sahel OS 1.0"
+    bootloaderEntryName: "Sahel OS"
+    productUrl:          "https://github.com/Doumbia1998/sahel-os"
+    supportUrl:          "https://github.com/Doumbia1998/sahel-os/issues"
+    knownIssuesUrl:      "https://github.com/Doumbia1998/sahel-os/issues"
+    releaseNotesUrl:     "https://github.com/Doumbia1998/sahel-os"
+    donateUrl:           ""
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:        "#1E1B4B"
+   SidebarText:              "#FFFFFF"
+   SidebarTextCurrent:       "#FFFFFF"
+   SidebarBackgroundCurrent: "#C2410C"
