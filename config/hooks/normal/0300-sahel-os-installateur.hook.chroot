@@ -9,14 +9,18 @@ else
 	echo "ATTENTION : ${SETTINGS} introuvable, l'installateur garde l'identité Debian." >&2
 fi
 
-# Cache l'ancien raccourci « Install Debian » : le nôtre le remplace.
-if [ -f /usr/share/applications/install-debian.desktop ]; then
-	if grep -q '^NoDisplay=' /usr/share/applications/install-debian.desktop; then
-		sed -i 's/^NoDisplay=.*/NoDisplay=true/' /usr/share/applications/install-debian.desktop
+# Cache les raccourcis « Install Debian » : le nôtre les remplace.
+for raccourci in /usr/share/applications/install-debian.desktop \
+		/usr/share/applications/calamares-install-debian.desktop; do
+	[ -f "${raccourci}" ] || continue
+	if grep -q '^NoDisplay=' "${raccourci}"; then
+		sed -i 's/^NoDisplay=.*/NoDisplay=true/' "${raccourci}"
 	else
-		echo 'NoDisplay=true' >> /usr/share/applications/install-debian.desktop
+		echo 'NoDisplay=true' >> "${raccourci}"
 	fi
-fi
+	echo "Raccourci Debian masqué : ${raccourci}"
+	grep '^Exec=' "${raccourci}" || true
+done
 
 # Pour information dans le journal : lanceurs fournis par Debian
 ls -l /usr/bin/install-debian /usr/sbin/install-debian /usr/share/applications/*calamares* /usr/share/applications/install-debian.desktop 2>/dev/null || true
