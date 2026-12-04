@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Libérer de l'espace disque
         run: |
@@ -28,7 +28,7 @@ jobs:
             sh -c './build.sh'
 
       - name: Envoyer l'ISO
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: sahel-os-iso
           path: |
@@ -39,7 +39,7 @@ jobs:
 
       - name: Envoyer le journal (même en cas d'échec)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: journal-de-construction
           path: build.log

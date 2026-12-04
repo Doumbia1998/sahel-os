@@ -16,6 +16,21 @@ if ! command -v lb >/dev/null 2>&1; then
 		grub-efi-amd64-bin grub-pc-bin mtools dosfstools syslinux isolinux
 fi
 
+# Vérifie que tous les logiciels demandés existent dans Debian,
+# pour signaler toutes les erreurs de nom d'un coup (avant 30 min de construction).
+apt-get update -qq
+manquants=""
+for paquet in $(sed 's/#.*//' config/package-lists/*.list.chroot | tr -s ' \t' '\n' | grep -v '^$'); do
+	if ! apt-cache show "${paquet}" >/dev/null 2>&1; then
+		manquants="${manquants} ${paquet}"
+	fi
+done
+if [ -n "${manquants}" ]; then
+	echo "Paquets introuvables dans Debian :${manquants}" >&2
+	echo "Corrigez leurs noms dans config/package-lists/." >&2
+	exit 1
+fi
+
 # Nettoie une éventuelle construction précédente
 if [ -d chroot ] || [ -d .build ]; then
 	lb clean
