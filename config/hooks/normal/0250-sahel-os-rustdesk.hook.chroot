@@ -1,0 +1,31 @@
+#!/bin/sh
+# Installe RustDesk (assistance / bureau à distance), qui n'est pas dans Debian.
+# On prend la dernière version officielle publiée sur GitHub et on vérifie
+# son empreinte SHA-256 avant de l'installer.
+set -e
+
+API="https://api.github.com/repos/rustdesk/rustdesk/releases/latest"
+TMP="$(mktemp -d)"
+trap 'rm -rf "${TMP}"' EXIT
+
+curl -fsSL "${API}" -o "${TMP}/release.json"
+VERSION="$(jq -r '.tag_name' "${TMP}/release.json")"
+URL="$(jq -r '[.assets[] | select(.name | test("x86_64\\.deb$"))][0].browser_download_url' "${TMP}/release.json")"
+SHA="$(jq -r '[.assets[] | select(.name | test("x86_64\\.deb$"))][0].digest // ""' "${TMP}/release.json" | sed 's/^sha256://')"
+
+if [ -z "${URL}" ] || [ "${URL}" = "null" ]; then
+	echo "RustDesk : paquet .deb introuvable dans la version ${VERSION}" >&2
+	exit 1
+fi
+
+echo "RustDesk ${VERSION} : ${URL}"
+curl -fsSL "${URL}" -o "${TMP}/rustdesk.deb"
+
+if [ -n "${SHA}" ]; then
+	echo "${SHA}  ${TMP}/rustdesk.deb" | sha256sum -c -
+else
+	echo "ATTENTION : GitHub n'a pas fourni d'empreinte, vérification impossible." >&2
+fi
+
+apt-get install -y "${TMP}/rustdesk.deb"
+echo "${VERSION}" > /usr/share/sahel-os/rustdesk-version

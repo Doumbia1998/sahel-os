@@ -1,0 +1,4 @@
+# Outils nécessaires au hook 0250 qui installe RustDesk (pas dans Debian)
+curl
+jq
+ca-certificates

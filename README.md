@@ -30,6 +30,8 @@ mettre sur une clé USB, essayer sans rien installer, puis installer sur un PC.
 | Multimédia | VLC, Elisa (musique), Gwenview (images), Okular (PDF) |
 | Outils | Dolphin (fichiers), Konsole (terminal), Kate (texte), Ark (archives), Spectacle (captures), KCalc, Gestionnaire de partitions |
 | Logiciels | Discover, la logithèque, avec Flatpak |
+| Téléphone | KDE Connect (fichiers, notifications et presse-papiers partagés avec votre téléphone) |
+| Assistance | RustDesk (prise en main à distance, pour aider ou se faire aider) |
 | Langue | Français par défaut (clavier AZERTY, fuseau Europe/Paris) |
 | Pilotes | Micrologiciels (firmware) non libres inclus pour le Wi‑Fi et les cartes graphiques courantes |
 
@@ -178,7 +180,11 @@ redistribuer Sahel OS, **à condition de respecter ces licences**. En pratique :
    comme logo de Sahel OS. Vous pouvez écrire « basé sur Debian », mais pas laisser croire
    que Sahel OS est un produit officiel de Debian. Les images de Sahel OS sont générées par
    `artwork/generate.py` et placées sous licence CC BY‑SA 4.0.
-5. **Pilotes non libres :** les micrologiciels (firmware) inclus pour le matériel sont
+5. **RustDesk** est sous licence **AGPL-3.0** et ne vient pas de Debian : il est
+   téléchargé depuis https://github.com/rustdesk/rustdesk pendant la construction.
+   Si vous distribuez l'ISO, indiquez où trouver son code source (ce lien, avec le
+   numéro de version noté dans `/usr/share/sahel-os/rustdesk-version`).
+6. **Pilotes non libres :** les micrologiciels (firmware) inclus pour le matériel sont
    redistribuables, mais pas libres ; leurs conditions sont dans
    `/usr/share/doc/firmware-*/copyright`.
 
